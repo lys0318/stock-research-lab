@@ -18,6 +18,7 @@ Budgets는 알림이며 자동 차단이 아니다. ECR 저장·IPv4·전송·Cl
 연구용 버킷은 스택 삭제 시 보존된다. 비용 종료 시 보존 버킷·ECR 잔여물을 별도로 검토한다.
 
 ## 명시적 실험 명령
+`aws login`으로 로그인했다면 로컬 가상환경에 `pip install "botocore[crt]"`가 필요하다(컨테이너 이미지에는 불필요). 세션이 만료되면 결과 회수가 실패하므로 실험 직전에 로그인한다.
 ```powershell
 python -m lab.cloud experiment --manifest examples/manifest.json --bucket BUCKET --queue QUEUE --definition JOB_DEFINITION --workers 1 --timeout 600
 ```

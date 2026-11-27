@@ -141,6 +141,13 @@ def test_local_benchmark_runs_grid_through_cli():
         assert [x["workers"] for x in report["runs"]] == [1, 2] and all(x["equal_results"] for x in report["runs"])
         assert c.post("/api/benchmarks", json=dict(body, workers=[65]), headers=LOCAL).status_code == 422
 
+def test_manifests_nest_and_stay_valid(monkeypatch):
+    from lab import manifests
+    monkeypatch.setattr(manifests, "datasets", lambda: [dict(demo(), synthetic=False)])
+    small, big = manifests.pool(30), manifests.pool(200)
+    assert small == big[:30] and {c["strategy"] for c in big} <= set(manifests.RULES)
+    assert all(run(c)["metrics"] for c in big[:20])
+
 def test_compact_cloud_results_compare(tmp_path):
     import json
     from lab.benchmark import measured

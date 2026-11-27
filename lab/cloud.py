@@ -54,7 +54,7 @@ def experiment(args):
             if any(j["status"]=="FAILED" for j in jobs): raise RuntimeError("AWS 작업 실패. CloudWatch 로그를 확인하세요.")
             if len(jobs)==len(ids) and all(j["status"]=="SUCCEEDED" for j in jobs): break
             if time.time()-began>args.timeout+300: raise TimeoutError("제출 이후 대기·실행 제한 초과")
-            time.sleep(10)
+            time.sleep(2)  # finer completion time; DescribeJobs takes up to 100 ids per call
         import io, pyarrow as pa, pyarrow.parquet as pq
         from .report import save_report
         records,tables=[],[]
